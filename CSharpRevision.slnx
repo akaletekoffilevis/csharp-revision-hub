@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/01-Beginner/">
+    <Project Path="src/01-Beginner/Beginner.csproj" />
+  </Folder>
+  <Folder Name="/src/02-Intermediate/">
+    <Project Path="src/02-Intermediate/Intermediate.csproj" />
+  </Folder>
+  <Folder Name="/src/03-Advanced/">
+    <Project Path="src/03-Advanced/Advanced.csproj" />
+  </Folder>
+  <Folder Name="/src/04-WebApi/">
+    <Project Path="src/04-WebApi/WebApi.csproj" />
+  </Folder>
+  <Folder Name="/src/05-Blazor/">
+    <Project Path="src/05-Blazor/BlazorApp.csproj" />
+  </Folder>
+</Solution>
