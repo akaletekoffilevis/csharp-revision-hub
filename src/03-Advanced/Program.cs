@@ -14,6 +14,7 @@ if (c == "1")
     Records.Run();
     PatternMatching.Run();
     DependencyInjection.Run();
+    await Concurrency.Run();
 }
 else if (c == "2")
 {

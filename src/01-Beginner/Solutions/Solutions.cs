@@ -23,4 +23,44 @@ public static class Solutions
         for (int i = 2; i <= n; i++) r *= i;
         return r;
     }
+    public static string ReverseString(string s) => new string(s.Reverse().ToArray());
+    public static bool IsPrime(int n)
+    {
+        if (n < 2) return false;
+        for (int i = 2; i * i <= n; i++) if (n % i == 0) return false;
+        return true;
+    }
+    public static int CountWords(string s) => string.IsNullOrWhiteSpace(s) ? 0 : s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+    public static long Fibonacci(int n)
+    {
+        if (n < 0) throw new ArgumentOutOfRangeException(nameof(n));
+        long a = 0, b = 1;
+        for (int i = 0; i < n; i++) (a, b) = (b, a + b);
+        return a;
+    }
+    public static List<int> DistinctPreserveOrder(List<int> input)
+    {
+        var seen = new HashSet<int>();
+        var res = new List<int>();
+        foreach (var x in input) if (seen.Add(x)) res.Add(x);
+        return res;
+    }
+    public static List<string> FizzBuzz(int n)
+    {
+        var res = new List<string>();
+        for (int i = 1; i <= n; i++)
+            res.Add((i % 3 == 0, i % 5 == 0) switch
+            {
+                (true, true) => "FizzBuzz",
+                (true, false) => "Fizz",
+                (false, true) => "Buzz",
+                _ => i.ToString()
+            });
+        return res;
+    }
+    public static (int min, int max) MinMax(int[] nums)
+    {
+        if (nums is null || nums.Length == 0) return (0, 0);
+        return (nums.Min(), nums.Max());
+    }
 }

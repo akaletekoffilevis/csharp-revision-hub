@@ -13,6 +13,7 @@ if (choice == "1")
     ControlFlow.Run();
     ArraysCollections.Run();
     MethodsClasses.Run();
+    StringsEnums.Run();
 }
 else if (choice == "2")
 {

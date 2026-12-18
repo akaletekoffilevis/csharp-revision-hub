@@ -1,0 +1,29 @@
+@page "/todo"
+@rendermode InteractiveServer
+
+<PageTitle>Todo</PageTitle>
+
+<h3>Todo list</h3>
+
+<input @bind="newTitle" placeholder="New todo" />
+<button @onclick="Add">Add</button>
+
+<ul>
+    @foreach (var t in items)
+    {
+        <li>
+            <input type="checkbox" @bind="t.Done" />
+            <span style="@(t.Done ? "text-decoration:line-through" : "")">@t.Title</span>
+            <button @onclick="() => items.Remove(t)">x</button>
+        </li>
+    }
+</ul>
+
+<p>Remaining: @items.Count(t => !t.Done)</p>
+
+@code {
+    private string newTitle = "";
+    private List<TodoItem> items = new();
+    private void Add() { if (!string.IsNullOrWhiteSpace(newTitle)) { items.Add(new TodoItem { Title = newTitle }); newTitle = ""; } }
+    public class TodoItem { public string Title { get; set; } = ""; public bool Done { get; set; } }
+}

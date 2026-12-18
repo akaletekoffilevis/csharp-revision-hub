@@ -14,6 +14,8 @@ if (c == "1")
     Linq.Run();
     await AsyncAwait.Run();
     Exceptions.Run();
+    ExtensionMethods.Run();
+    FileJson.Run();
 }
 else if (c == "2")
 {

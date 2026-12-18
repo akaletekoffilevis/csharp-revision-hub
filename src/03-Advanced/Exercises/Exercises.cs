@@ -16,6 +16,23 @@ public static class Exercises
     {
         public double DistanceTo(Point other) => 0; // TODO
     }
+
+    // 5. Run two tasks in parallel and return their sum.
+    public static async Task<int> ParallelSumAsync(Func<Task<int>> a, Func<Task<int>> b) => 0; // TODO
+
+    // 6. Implement a thread-safe counter using Interlocked.
+    public class AtomicCounter
+    {
+        private int _v;
+        public void Increment() { } // TODO
+        public int Value => 0; // TODO
+    }
+
+    // 7. Memoize a Func<int,int> (cache results).
+    public static Func<int, int> Memoize(Func<int, int> f) => x => 0; // TODO
+
+    // 8. Implement a simple producer/consumer using Channel<int>, return collected list.
+    public static async Task<List<int>> ProduceConsumeAsync(IEnumerable<int> items) => new(); // TODO
 }
 
 public static class ExerciseRunner
@@ -35,6 +52,16 @@ public static class ExerciseRunner
 
         var p = new Exercises.Point(0, 0);
         Console.WriteLine($"Distance (3,4)={p.DistanceTo(new Exercises.Point(3, 4))} (expected 5)");
-        await Task.CompletedTask;
+
+        Console.WriteLine($"ParallelSumAsync = {await Exercises.ParallelSumAsync(async () => { await Task.Delay(10); return 7; }, async () => { await Task.Delay(10); return 8; })} (expected 15)");
+
+        var c = new Exercises.AtomicCounter();
+        Parallel.For(0, 1000, _ => c.Increment());
+        Console.WriteLine($"AtomicCounter after 1000 increments = {c.Value} (expected 1000)");
+
+        var memo = Exercises.Memoize(x => { Console.WriteLine($"  computing {x}"); return x * x; });
+        Console.WriteLine($"Memoize: {memo(4)}, {memo(4)} (second should not compute)");
+
+        Console.WriteLine($"ProduceConsumeAsync: {string.Join(",", await Exercises.ProduceConsumeAsync(Enumerable.Range(1, 5)))} (expected 1,2,3,4,5)");
     }
 }

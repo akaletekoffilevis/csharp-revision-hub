@@ -15,4 +15,46 @@ public static class Solutions
     }
 
     public static async Task<int> DoubleAfter(int ms) { await Task.Delay(ms); return ms * 2; }
+
+    public static List<int> Flatten(List<List<int>> lists) => lists.SelectMany(x => x).ToList();
+
+    public static Dictionary<char, List<string>> GroupByFirstLetter(List<string> words) =>
+        words.GroupBy(w => char.ToLower(w[0])).ToDictionary(g => g.Key, g => g.ToList());
+
+    public static char FirstUniqueChar(string s)
+    {
+        var counts = s.GroupBy(c => c).ToDictionary(g => g.Key, g => g.Count());
+        return s.FirstOrDefault(c => counts[c] == 1);
+    }
+
+    public class LruCache
+    {
+        private readonly int _cap;
+        private readonly Dictionary<int, LinkedListNode<(int key, int val)>> _map = new();
+        private readonly LinkedList<(int key, int val)> _list = new();
+        public LruCache(int capacity) => _cap = capacity;
+        public int Get(int key)
+        {
+            if (!_map.TryGetValue(key, out var node)) return -1;
+            _list.Remove(node); _list.AddFirst(node);
+            return node.Value.val;
+        }
+        public void Put(int key, int value)
+        {
+            if (_map.TryGetValue(key, out var node)) { node.Value = (key, value); _list.Remove(node); _list.AddFirst(node); return; }
+            if (_map.Count >= _cap) { var last = _list.Last!; _list.RemoveLast(); _map.Remove(last.Value.key); }
+            var n = _list.AddFirst((key, value)); _map[key] = n;
+        }
+    }
+
+    public static async Task<T> RetryAsync<T>(Func<Task<T>> func, int maxAttempts = 3)
+    {
+        Exception? last = null;
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            try { return await func(); }
+            catch (Exception ex) { last = ex; await Task.Delay(50); }
+        }
+        throw last!;
+    }
 }
