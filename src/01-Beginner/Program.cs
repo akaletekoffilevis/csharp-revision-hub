@@ -14,6 +14,7 @@ if (choice == "1")
     ArraysCollections.Run();
     MethodsClasses.Run();
     StringsEnums.Run();
+    MethodsAdvanced.Run();
 }
 else if (choice == "2")
 {

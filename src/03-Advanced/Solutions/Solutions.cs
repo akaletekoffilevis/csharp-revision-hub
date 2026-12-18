@@ -12,9 +12,7 @@ public static class Solutions
         '/' => (a, b) => a / b,
         _ => null
     };
-
     public static string[] GetPropertyNames(Type t) => t.GetProperties().Select(p => p.Name).ToArray();
-
     public static string Classify(int n) => n switch
     {
         < 0 => "negative",
@@ -38,20 +36,17 @@ public static class AdvancedSolutions
         await Task.WhenAll(ra, rb);
         return await ra + await rb;
     }
-
     public class AtomicCounter
     {
         private int _v;
         public void Increment() => Interlocked.Increment(ref _v);
         public int Value => _v;
     }
-
     public static Func<int, int> Memoize(Func<int, int> f)
     {
         var cache = new Dictionary<int, int>();
         return x => { if (!cache.TryGetValue(x, out var r)) { r = f(x); cache[x] = r; } return r; };
     }
-
     public static async Task<List<int>> ProduceConsumeAsync(IEnumerable<int> items)
     {
         var ch = Channel.CreateUnbounded<int>();
@@ -60,5 +55,26 @@ public static class AdvancedSolutions
         await foreach (var v in ch.Reader.ReadAllAsync()) collected.Add(v);
         await producer;
         return collected;
+    }
+    public static async Task<T> WithTimeout<T>(Task<T> task, TimeSpan timeout)
+    {
+        var winner = await Task.WhenAny(task, Task.Delay(timeout));
+        if (winner != task) throw new TimeoutException();
+        return await task;
+    }
+    public static IEnumerable<int> GenerateRange(int start, int count)
+    {
+        for (int i = 0; i < count; i++) yield return start + i;
+    }
+    public static int SafeDivide(int a, int b, out string? error)
+    {
+        if (b == 0) { error = "division by zero"; return 0; }
+        error = null; return a / b;
+    }
+    public static Dictionary<TKey, TValue> MergeDictionaries<TKey, TValue>(Dictionary<TKey, TValue> a, Dictionary<TKey, TValue> b) where TKey : notnull
+    {
+        var res = new Dictionary<TKey, TValue>(a);
+        foreach (var kv in b) res[kv.Key] = kv.Value;
+        return res;
     }
 }

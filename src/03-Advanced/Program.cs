@@ -15,6 +15,7 @@ if (c == "1")
     PatternMatching.Run();
     DependencyInjection.Run();
     await Concurrency.Run();
+    UnsafePointers.Run();
 }
 else if (c == "2")
 {

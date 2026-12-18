@@ -9,6 +9,25 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 
+// Global exception handler
+app.UseExceptionHandler(errApp =>
+{
+    errApp.Run(async ctx =>
+    {
+        ctx.Response.StatusCode = 500;
+        await ctx.Response.WriteAsJsonAsync(new { error = "Internal server error" });
+    });
+});
+
+// Request logging middleware
+app.Use(async (ctx, next) =>
+{
+    Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {ctx.Request.Method} {ctx.Request.Path}");
+    await next();
+});
+
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", time = DateTime.UtcNow }));
+
 // Todos
 app.MapGet("/todos", async (AppDb db, int? page, int? pageSize) =>
 {

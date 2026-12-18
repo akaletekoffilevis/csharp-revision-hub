@@ -63,4 +63,14 @@ public static class Solutions
         if (nums is null || nums.Length == 0) return (0, 0);
         return (nums.Min(), nums.Max());
     }
+    public static string ReverseWords(string s) => string.Join(" ", s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Reverse());
+    public static int CountChar(string s, char c) => s.Count(ch => ch == c);
+    public static int SumDigits(string s) => s.Where(char.IsDigit).Sum(c => c - '0');
+    public static bool IsAnagram(string a, string b)
+    {
+        if (a is null || b is null) return false;
+        return string.Concat(a.OrderBy(c => c)).SequenceEqual(b.OrderBy(c => c));
+    }
+    public static string LongestWord(string s) =>
+        s.Split(' ', StringSplitOptions.RemoveEmptyEntries).OrderByDescending(w => w.Length).FirstOrDefault() ?? "";
 }

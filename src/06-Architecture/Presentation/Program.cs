@@ -6,17 +6,17 @@ using Presentation;
 Console.WriteLine("=== Architecture demos ===");
 Console.WriteLine("1) Clean Architecture + DDD");
 Console.WriteLine("2) MVVM");
+Console.WriteLine("3) N-tier");
+Console.WriteLine("4) Microservices (in-memory bus)");
+Console.WriteLine("5) Folder structures (models)");
 Console.Write("Choice: ");
 var choice = Console.ReadLine();
 
-if (choice == "1")
-{
-    await RunCleanArch();
-}
-else if (choice == "2")
-{
-    MvvmDemo.Run();
-}
+if (choice == "1") await RunCleanArch();
+else if (choice == "2") MvvmDemo.Run();
+else if (choice == "3") NtierDemo.Run();
+else if (choice == "4") MicroservicesDemo.Run();
+else if (choice == "5") FolderStructures.Run();
 else Console.WriteLine("Bye!");
 
 static async Task RunCleanArch()

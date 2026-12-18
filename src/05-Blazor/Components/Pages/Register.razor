@@ -1,0 +1,50 @@
+@page "/register"
+@rendermode InteractiveServer
+
+<PageTitle>Register</PageTitle>
+
+<h3>Register (validation demo)</h3>
+
+<EditForm Model="model" OnValidSubmit="HandleValidSubmit" FormName="register">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div>
+        <label>Name</label>
+        <InputText @bind-Value="model.Name" />
+        <ValidationMessage For="() => model.Name" />
+    </div>
+    <div>
+        <label>Email</label>
+        <InputText @bind-Value="model.Email" />
+        <ValidationMessage For="() => model.Email" />
+    </div>
+    <div>
+        <label>Age</label>
+        <InputNumber @bind-Value="model.Age" />
+        <ValidationMessage For="() => model.Age" />
+    </div>
+    <button type="submit">Submit</button>
+</EditForm>
+
+@if (submitted)
+{
+    <p class="text-success">Registered: @model.Name (@model.Email), age @model.Age</p>
+}
+
+@code {
+    private RegisterModel model = new();
+    private bool submitted = false;
+    private void HandleValidSubmit() => submitted = true;
+
+    public class RegisterModel
+    {
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(50, MinimumLength = 2)]
+        public string Name { get; set; } = "";
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.EmailAddress]
+        public string Email { get; set; } = "";
+        [System.ComponentModel.DataAnnotations.Range(1, 120)]
+        public int Age { get; set; } = 18;
+    }
+}

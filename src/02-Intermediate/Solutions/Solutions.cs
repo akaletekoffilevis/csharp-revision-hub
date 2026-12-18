@@ -15,12 +15,9 @@ public static class Solutions
     }
 
     public static async Task<int> DoubleAfter(int ms) { await Task.Delay(ms); return ms * 2; }
-
     public static List<int> Flatten(List<List<int>> lists) => lists.SelectMany(x => x).ToList();
-
     public static Dictionary<char, List<string>> GroupByFirstLetter(List<string> words) =>
         words.GroupBy(w => char.ToLower(w[0])).ToDictionary(g => g.Key, g => g.ToList());
-
     public static char FirstUniqueChar(string s)
     {
         var counts = s.GroupBy(c => c).ToDictionary(g => g.Key, g => g.Count());
@@ -57,4 +54,26 @@ public static class Solutions
         }
         throw last!;
     }
+
+    public static List<int> TopKFrequent(List<int> nums, int k) =>
+        nums.GroupBy(n => n).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).Take(k).Select(g => g.Key).ToList();
+
+    public static List<int> MergeSorted(List<int> a, List<int> b)
+    {
+        var res = new List<int>(); int i = 0, j = 0;
+        while (i < a.Count && j < b.Count) res.Add(a[i] <= b[j] ? a[i++] : b[j++]);
+        while (i < a.Count) res.Add(a[i++]);
+        while (j < b.Count) res.Add(b[j++]);
+        return res;
+    }
+
+    public static List<int> RotateArray(List<int> nums, int k)
+    {
+        if (nums.Count == 0) return nums;
+        k %= nums.Count;
+        return nums.Skip(nums.Count - k).Concat(nums.Take(nums.Count - k)).ToList();
+    }
+
+    public static Dictionary<string, List<string>> GroupAnagrams(List<string> words) =>
+        words.GroupBy(w => string.Concat(w.OrderBy(c => c))).ToDictionary(g => g.Key, g => g.ToList());
 }

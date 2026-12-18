@@ -16,6 +16,7 @@ if (c == "1")
     Exceptions.Run();
     ExtensionMethods.Run();
     FileJson.Run();
+    CollectionsYield.Run();
 }
 else if (c == "2")
 {
